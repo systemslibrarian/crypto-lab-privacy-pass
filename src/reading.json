@@ -1,0 +1,26 @@
+[
+  {
+    "citation": "S. Celi, A. Davidson, S. Valdez, C. A. Wood. Privacy Pass Issuance Protocols. RFC 9578, 2024.",
+    "doi": "10.17487/RFC9578",
+    "catalogId": "CL35942",
+    "checkedUtc": "2026-12-21",
+    "label": "Privacy Pass issuance",
+    "note": "The defining specification for the lab’s privately verifiable token-issuance profile."
+  },
+  {
+    "citation": "A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023.",
+    "doi": "10.17487/RFC9497",
+    "catalogId": "CL18902",
+    "checkedUtc": "2026-12-21",
+    "label": "VOPRF primitive",
+    "note": "The prime-order-group OPRF and proof specification used by the token profile."
+  },
+  {
+    "label": "Hash-to-curve mapping",
+    "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023.",
+    "doi": "10.17487/RFC9380",
+    "catalogId": "CL18903",
+    "checkedUtc": "2026-12-21",
+    "note": "The mapping specification used with the P-384 group implementation."
+  }
+]
