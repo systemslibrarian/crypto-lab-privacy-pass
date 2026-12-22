@@ -273,4 +273,20 @@ test('the coverage checks bite: an unmarked banner, an unmarked number and an un
   expect(uncoveredMarkers(ghost.markers, manifest.markers)).toEqual(['ghost'])
   expect(ghost.claims).toContain('ghost-size')
   expect(uncoveredMarkers(ghost.claims, manifest.claims)).toEqual(['ghost-size'])
+
+  // The scan leaves out the shared Challenge panel's own output names, and nothing else: another
+  // name inside the panel is still caught, and so is a `student-` name anywhere else on the page.
+  await page.goto('/')
+  await page.evaluate(() => {
+    for (const [parent, name] of [['#challenge', 'panel-ghost'], ['#app', 'student-ghost']]) {
+      for (const attribute of ['data-verdict', 'data-claim']) {
+        const marker = document.createElement('div')
+        marker.setAttribute(attribute, name!)
+        document.querySelector(parent!)?.append(marker)
+      }
+    }
+  })
+  const panel = await page.evaluate(collectVerdicts, SCAN_OPTIONS)
+  expect(uncoveredMarkers(panel.markers, manifest.markers)).toEqual(['panel-ghost', 'student-ghost'])
+  expect(uncoveredMarkers(panel.claims, manifest.claims)).toEqual(['panel-ghost', 'student-ghost'])
 })
