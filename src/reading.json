@@ -22,5 +22,13 @@
     "catalogId": "CL18903",
     "checkedUtc": "2026-12-21",
     "note": "The mapping specification used with the P-384 group implementation."
+  },
+  {
+    "label": "SHA-256 function specification",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines SHA-384, used by the P-384/SHA-384 VOPRF profile. RFC 9497 specifies how the digest is incorporated into the protocol; the digest standard alone is not a token-issuance protocol."
   }
 ]
