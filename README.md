@@ -65,10 +65,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-See the Crypto Lab [Blind Sign](https://crypto-lab.systemslibrarian.dev/) and [RSA Forge √eNFS section](https://systemslibrarian.github.io/crypto-lab-rsa-forge/#oracle-without-factoring), plus the OPAQUE demonstrations, for adjacent ideas. Blind RSA signatures and password OPRFs are different constructions with different privacy properties.
-
 ## Build & Verify
 
 ```bash
@@ -164,11 +160,28 @@ P-384 hash-to-curve and scalar multiplication run on demand when an experiment b
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Privacy Pass paper.** A. Davidson, I. Goldberg, N. Sullivan, G. Tankersley, F. Valsorda. Privacy Pass: Bypassing Internet Challenges Anonymously. Proceedings on Privacy Enhancing Technologies 2018(3), pp. 164-180, 2018. [doi:10.1515/popets-2018-0026](https://doi.org/10.1515/popets-2018-0026). Introduces Privacy Pass: a one-round-trip protocol built on an oblivious pseudorandom function that gives a client anonymous tokens for each challenge it solves, which it later redeems instead of solving another CAPTCHA; the lab runs the IETF version of this issuance and redemption.
 - **Privacy Pass issuance.** S. Celi, A. Davidson, S. Valdez, C. A. Wood. Privacy Pass Issuance Protocols. RFC 9578, 2024. [doi:10.17487/RFC9578](https://doi.org/10.17487/RFC9578). The defining specification for the lab’s privately verifiable token-issuance profile.
 - **VOPRF primitive.** A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497). The prime-order-group OPRF and proof specification used by the token profile.
+- **Security analysis of the standardized protocol.** K. Hanff, A. Lehmann, C. Özbay. Security Analysis of Privately Verifiable Privacy Pass. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2922-2936, 2025. [doi:10.1145/3719027.3765172](https://doi.org/10.1145/3719027.3765172). Analyzes the IETF privately verifiable Privacy Pass, the token type this lab runs, and proves that its generic VOPRF construction meets its security and privacy goals over the whole life of a token, including the redemption phase that refuses a spent token, which the lab’s replay button exercises.
+- **Survey of oblivious pseudorandom functions.** S. Casacuberta, J. Hesse, A. Lehmann. SoK: Oblivious Pseudorandom Functions. IEEE European Symposium on Security and Privacy (EuroS&P), pp. 625-646, 2022. [doi:10.1109/eurosp53844.2022.00045](https://doi.org/10.1109/eurosp53844.2022.00045). Sorts OPRF constructions into four families by their underlying PRF, among them the hashed Diffie-Hellman family that RFC 9497 and this lab’s P-384 VOPRF belong to, and surveys how OPRFs are used to protect the privacy of internet users.
 - **Hash-to-curve mapping.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The mapping specification used with the P-384 group implementation.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-384, used by the P-384/SHA-384 VOPRF profile. RFC 9497 specifies how the digest is incorporated into the protocol; the digest standard alone is not a token-issuance protocol.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/)
+- [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/)
+- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
+- [Credential Veil](https://systemslibrarian.github.io/crypto-lab-credential-veil/)
+- [PSI Gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->

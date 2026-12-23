@@ -138,8 +138,7 @@
   --student-mono: 'Courier New', monospace;
   --student-display: Georgia, 'Times New Roman', serif;
   box-sizing: border-box;
-  width: min(71.5rem, 100% - 2.5rem);
-  margin: 1.5rem auto 0;
+  margin: 1.5rem 0 0;
   border: 1px solid var(--border);
   padding: 1rem;
   scroll-margin-top: 1rem;
@@ -171,9 +170,3 @@
 /* Some fonts draw "->" or "<=" as one sign, which a beginner cannot type. */
 #challenge,
 #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
-
-/* The footer follows the Challenge now. It keeps the width that it had inside the exhibits. */
-body > .scripture-footer {
-  width: min(71.5rem, 100% - 2.5rem);
-  margin-inline: auto;
-}

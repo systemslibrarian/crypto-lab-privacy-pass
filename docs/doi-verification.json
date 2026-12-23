@@ -76,6 +76,53 @@
       "checkedUtc": "2026-12-22T03:18:13.912578+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1515/popets-2018-0026",
+      "title": "Privacy Pass: Bypassing Internet Challenges Anonymously",
+      "authors": [
+        "Alex Davidson",
+        "Ian Goldberg",
+        "Nick Sullivan",
+        "George Tankersley",
+        "Filippo Valsorda"
+      ],
+      "year": 2018,
+      "venue": "Proceedings on Privacy Enhancing Technologies",
+      "catalogId": "CL18628",
+      "citation": "A. Davidson, I. Goldberg, N. Sullivan, G. Tankersley, F. Valsorda. Privacy Pass: Bypassing Internet Challenges Anonymously. Proceedings on Privacy Enhancing Technologies 2018(3), pp. 164-180, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1515/popets-2018-0026"
+    },
+    {
+      "doi": "10.1145/3719027.3765172",
+      "title": "Security Analysis of Privately Verifiable Privacy Pass",
+      "authors": [
+        "Konrad Hanff",
+        "Anja Lehmann",
+        "Cavit Özbay"
+      ],
+      "year": 2025,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "catalogId": "CL6703",
+      "citation": "K. Hanff, A. Lehmann, C. Özbay. Security Analysis of Privately Verifiable Privacy Pass. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2922-2936, 2025.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3719027.3765172"
+    },
+    {
+      "doi": "10.1109/eurosp53844.2022.00045",
+      "title": "SoK: Oblivious Pseudorandom Functions",
+      "authors": [
+        "Sílvia Casacuberta",
+        "Julia Hesse",
+        "Anja Lehmann"
+      ],
+      "year": 2022,
+      "venue": "IEEE European Symposium on Security and Privacy",
+      "catalogId": "CL3702",
+      "citation": "S. Casacuberta, J. Hesse, A. Lehmann. SoK: Oblivious Pseudorandom Functions. IEEE European Symposium on Security and Privacy (EuroS&P), pp. 625-646, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp53844.2022.00045"
     }
   ],
   "catalogSelection": {

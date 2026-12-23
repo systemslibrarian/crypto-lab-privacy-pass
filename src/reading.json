@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original Privacy Pass paper",
+    "citation": "A. Davidson, I. Goldberg, N. Sullivan, G. Tankersley, F. Valsorda. Privacy Pass: Bypassing Internet Challenges Anonymously. Proceedings on Privacy Enhancing Technologies 2018(3), pp. 164-180, 2018.",
+    "doi": "10.1515/popets-2018-0026",
+    "catalogId": "CL18628",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Privacy Pass: a one-round-trip protocol built on an oblivious pseudorandom function that gives a client anonymous tokens for each challenge it solves, which it later redeems instead of solving another CAPTCHA; the lab runs the IETF version of this issuance and redemption."
+  },
+  {
     "citation": "S. Celi, A. Davidson, S. Valdez, C. A. Wood. Privacy Pass Issuance Protocols. RFC 9578, 2024.",
     "doi": "10.17487/RFC9578",
     "catalogId": "CL35942",
@@ -14,6 +22,22 @@
     "checkedUtc": "2026-12-21",
     "label": "VOPRF primitive",
     "note": "The prime-order-group OPRF and proof specification used by the token profile."
+  },
+  {
+    "label": "Security analysis of the standardized protocol",
+    "citation": "K. Hanff, A. Lehmann, C. Özbay. Security Analysis of Privately Verifiable Privacy Pass. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2922-2936, 2025.",
+    "doi": "10.1145/3719027.3765172",
+    "catalogId": "CL6703",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyzes the IETF privately verifiable Privacy Pass, the token type this lab runs, and proves that its generic VOPRF construction meets its security and privacy goals over the whole life of a token, including the redemption phase that refuses a spent token, which the lab’s replay button exercises."
+  },
+  {
+    "label": "Survey of oblivious pseudorandom functions",
+    "citation": "S. Casacuberta, J. Hesse, A. Lehmann. SoK: Oblivious Pseudorandom Functions. IEEE European Symposium on Security and Privacy (EuroS&P), pp. 625-646, 2022.",
+    "doi": "10.1109/eurosp53844.2022.00045",
+    "catalogId": "CL3702",
+    "checkedUtc": "2026-12-23",
+    "note": "Sorts OPRF constructions into four families by their underlying PRF, among them the hashed Diffie-Hellman family that RFC 9497 and this lab’s P-384 VOPRF belong to, and surveys how OPRFs are used to protect the privacy of internet users."
   },
   {
     "label": "Hash-to-curve mapping",
