@@ -1,0 +1,280 @@
+{
+  "recordedAt": "2026-12-22T10:12:56.670Z",
+  "testFile": "src/challenge/ledger-link.test.ts",
+  "sourceSha256": "ef5136f794bcc1899a6d48f2d2038953345796d3dfbea671a1be931a164d2557",
+  "baselineArtifactSha256": "423cab8032ac8761c3c68d9e980e77f386b96c83e70bd84463aeedea1811f2d9",
+  "restoredArtifactSha256": "423cab8032ac8761c3c68d9e980e77f386b96c83e70bd84463aeedea1811f2d9",
+  "mutations": [
+    {
+      "name": "the opposite answer wins",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "ab491b8003de966540f8ad7b19971118798303a93f006ccd39ef0840964d1df2",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "every answer wins",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "d9a47c6846340a1f791309a6d21dc4b90f5180e4b789043577de7e8b0d26ea95",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the answer 1 always wins",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "713d2c4cd4bb4723e1cf8358e12310f7961f949809766f463890a65e55c871ab",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the reported hidden bit is the answer",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "1889abc5d52133c3c8e52c85cb02ebd738b9ec94bfeb9c1aee686f801deaac18",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the advantage is measured with the wrong bit",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "27be7ea52a4d5bd8f236cda13bced8d8f851ead223fb3feb697ba923859e4b43",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the message names the wrong client",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "33d2ac082b2f251b9ed2b1ec02b2ed5810aa8876a83d7d514c72740a91e1f37a",
+      "failedTest": "says who redeemed the token, what the program answered and which mode was used"
+    },
+    {
+      "name": "a lost game is called right",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "d61da6a04767a3ddd4502b317523c3f60946132a8eb1699940f20118e6286005",
+      "failedTest": "says who redeemed the token, what the program answered and which mode was used"
+    },
+    {
+      "name": "every mode is said to fit both clients",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "6ee0be545f8e32c418b9bb9f662c0fede19ef05351d581b92578aef682dc6b5a",
+      "failedTest": "says who redeemed the token, what the program answered and which mode was used"
+    },
+    {
+      "name": "the record names the wrong client",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "278e5cf936aaa9b354ed1fae30373ebf151c731fb96219cee795bfa4aeecb4d5",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the record compares the wrong points",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "ed3778c43a3223dcbc6671bfcb28bebbbf1645dc6899c8e1f977ad8e127061c8",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the record is wrong about the keys",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "43614a1f14a60b3a9b3a3edbc850c7bb7340451d73a94ada16c1c6d04a5a994e",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "every game has the same issuer key",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "4faec6bc87cb494f19fc96b372c521cfa46814e7921e6333a6fcba69f1d54629",
+      "failedTest": "makes new keys, new nonces, new blinds and new tokens for every game"
+    },
+    {
+      "name": "every token has the same nonce",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "f3a519735aad4fef38f57eb855c81f3ddfdf5472df257a1f132142a273476927",
+      "failedTest": "makes new keys, new nonces, new blinds and new tokens for every game"
+    },
+    {
+      "name": "private issuance uses the same blind again",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "c064216d1a33c86a881caf0c59abd0fdac126da67422b7159d361c575d291ee5",
+      "failedTest": "makes new keys, new nonces, new blinds and new tokens for every game"
+    },
+    {
+      "name": "private issuance is not blinded",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "739b85fa7bf155ccea539b3a83934f0b5a7f278ff4d3997e5a10fd71a884bd82",
+      "failedTest": "makes new keys, new nonces, new blinds and new tokens for every game"
+    },
+    {
+      "name": "the unblinded mode is blinded",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "d7b86fb2a31bec7d1b387e102d09fa067ef475538ae56a2ce4f6ea77a87e134c",
+      "failedTest": "takes the mode and the hidden bit from two separate random bytes"
+    },
+    {
+      "name": "the per-client-key mode is not blinded",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "d083d54e929d848455744d2bcf4435c6ca988efec14ec87530178a3e4e81ffbc",
+      "failedTest": "takes the mode and the hidden bit from two separate random bytes"
+    },
+    {
+      "name": "both clients always have the same key",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "29de03559b25e4910b2394846beea7ab5e4f008d5600896c89deca92b644bbf1",
+      "failedTest": "takes the mode and the hidden bit from two separate random bytes"
+    },
+    {
+      "name": "Bob has the same key in every game",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "7d5fe7b7bd8c97d1c285c339f903fa09ac8cb0dd2c1ba7e288137e6847e66d19",
+      "failedTest": "takes the mode and the hidden bit from two separate random bytes"
+    },
+    {
+      "name": "the token shows who asked for it",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "00acc9203acf20d9cdaa795a42c65cc9db11623cb2c2b7c2d94cc8afa115ce57",
+      "failedTest": "makes new keys, new nonces, new blinds and new tokens for every game"
+    },
+    {
+      "name": "private issuance has one key per client",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "8f3e33f35f70a41b43081a808e4927069679f16fa5686f1b1a6092dcf09d063b",
+      "failedTest": "makes new keys, new nonces, new blinds and new tokens for every game"
+    },
+    {
+      "name": "the same game is played again and again",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "bda9dafe63bd8831a826ca0691c21e5b74e33b3e51c767f8117ff09119bb585d",
+      "failedTest": "makes new keys, new nonces, new blinds and new tokens for every game"
+    },
+    {
+      "name": "the mode never changes",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "2b483cf5dfe51d4e15824b1117887bd207bf3d065bc055700cd797a3b5b0b84a",
+      "failedTest": "takes the mode and the hidden bit from two separate random bytes"
+    },
+    {
+      "name": "the hidden bit is always 0",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "01eb1bf0c9617df3899ed78397253128377237ff3a21aae79928a6c83f974ccb",
+      "failedTest": "takes the mode and the hidden bit from two separate random bytes"
+    },
+    {
+      "name": "the coin is not fair",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "44f26d3bd3fbc4cd61a1896548e777681af4dadb67c59088ee97bb047778436f",
+      "failedTest": "takes the mode and the hidden bit from two separate random bytes"
+    },
+    {
+      "name": "the first exercise has only one broken mode",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "553399f8e891775069f4a11f45c0957b88e3ba1d4b7409349ae2d7ec55bafa5a",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "the second exercise is broken too",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "74865ac488e8774c693f90e49c7642a08a6d3df4c8dac5f4900f9cb64bc189d6",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "every game of the first exercise is private",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "794e18dd220e77a9dfd45a89ee6ce5694386c1201255a9c286fecfd5f2e7f6d2",
+      "failedTest": "is always won in the broken modes, and the same program always answers 0 in private issuance"
+    },
+    {
+      "name": "a refused token still counts",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "a2623f399f7a017ae7b3883792df6fd3083fd2271bf20b392cc43ad4e5aae7a3",
+      "failedTest": "refuses a game when the origin does not accept the token"
+    },
+    {
+      "name": "the origin checks the token of the other client",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "5c1846c6205a99a8132ec07e8b33f2c37c13e40c57a6cc6e591415ed77b17de2",
+      "failedTest": "refuses a game when the origin does not accept the token"
+    },
+    {
+      "name": "two calls are allowed",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "b0de7599e738055d076fa81ea4562288cf91e70d251c705b4255d07777a12e74",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "the ledger call is not counted",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "885f71cb8f6012c4b0b989c31ec41b3b56f31c5d5eec6c865fdd87c9b0b57d4a",
+      "failedTest": "stops the game on another answer, an argument to ledgers() or a second call"
+    },
+    {
+      "name": "the helper uses up the one ledger call",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "1e35fcced028bbcaf078c64d5a900d8dfd64be500fa69afdf8bfc059eaf5f406",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "the helper may be called more often",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "9528cc1d32fdd495f3140144b6a37fa301a78888434a78a2dac8290d855e3b8d",
+      "failedTest": "stops the game on a wrong token input or a ninth call to hash_to_group()"
+    },
+    {
+      "name": "the mode is not named correctly",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "46dfbb37c53e669d46f147487d7309804ae46eb6162500c924da6c6a7f24dc16",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "both records have the first public key",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "b822c9172a6dcfa63bd862e9daf4eababc2438b68bde5b89631359b3ffea9255",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "both records have the first request",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "003ec3c5c23b79c978ec78b0e9cb6a4117e3dbd9b4fdd24924b71e55c4b0c411",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "the redeemed client is always the first one",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "53d00cf63cbc638650d8ba549ef3d9cf5a7763ecab1b4031d4e9a8f58d503942",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "the hidden bit is sent along",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "8e56b3cda500000bebf0f22f70fab193f67d206cf7820ca5cf51deb8d0bde85a",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "the helper hashes only a part of the input",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "938df820f3c8e889b556c77c65c0b9ec19c2243405cbc647df781177af4f2733",
+      "failedTest": "pins the modes, the limits and everything that the two ledgers disclose"
+    },
+    {
+      "name": "an argument to ledgers() is ignored",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "efbddade6a9a25d23e4c7a1f9e75c6364a867dd49f3b33f7f0cb8120236dc2cd",
+      "failedTest": "stops the game on another answer, an argument to ledgers() or a second call"
+    },
+    {
+      "name": "any number is an answer",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "a1316465b121bc61a737df4a66a6af5ee8535d63e83d2422c77cf648cf3da5ad",
+      "failedTest": "stops the game on another answer, an argument to ledgers() or a second call"
+    },
+    {
+      "name": "text is an answer",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "3d1a3ae054d733d1fe9abb3dcc626bb3c50a74cf21d6e7f5bf40a1873dc208dc",
+      "failedTest": "stops the game on another answer, an argument to ledgers() or a second call"
+    },
+    {
+      "name": "a token input of any length is accepted",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "34bdb2ccc319dc32a4680e4ba26d67e42a2d139dfb60f7c6d86a5095ab97f97b",
+      "failedTest": "stops the game on a wrong token input or a ninth call to hash_to_group()"
+    },
+    {
+      "name": "a list of numbers is accepted as a token input",
+      "file": "src/challenge/ledger-link.ts",
+      "artifactSha256": "840508c9b529411977d7a16d26fc63055030d5b2d9fd20eb13c46a45ec3c9e98",
+      "failedTest": "stops the game on a wrong token input or a ninth call to hash_to_group()"
+    }
+  ],
+  "allKilled": true
+}

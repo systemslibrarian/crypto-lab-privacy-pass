@@ -110,10 +110,17 @@ export function collectVerdicts(options: { words: string[]; measurement: string;
     return ids
   }
 
+  // The Challenge is a component that many labs share. It names its own outputs `student-...`, and
+  // they show the result of a program that the student writes, not a claim of this page.
+  // e2e/challenge.spec.ts tests them. Only these names are left out here: any other marker inside
+  // the Challenge is still collected, and the rules for colours, words and numbers still apply.
+  const sharedPanelOutput = '#challenge :is([data-verdict^="student-"], [data-claim^="student-"])'
+
   const markers: string[] = []
   const markerIds: Array<[string, string[]]> = []
   const nested: string[] = []
   document.querySelectorAll('[data-verdict]').forEach((element) => {
+    if (element.matches(sharedPanelOutput)) return
     const name = element.getAttribute('data-verdict') ?? ''
     markers.push(name)
     markerIds.push([name, idPath(element)])
@@ -124,6 +131,7 @@ export function collectVerdicts(options: { words: string[]; measurement: string;
   const claimIds: Array<[string, string[]]> = []
   const nestedClaims: string[] = []
   document.querySelectorAll('[data-claim]').forEach((element) => {
+    if (element.matches(sharedPanelOutput)) return
     const name = element.getAttribute('data-claim') ?? ''
     claims.push(name)
     claimIds.push([name, idPath(element)])

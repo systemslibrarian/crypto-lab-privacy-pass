@@ -98,3 +98,82 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* --- Student Challenge (the shared panel brings its own stylesheet) ------- */
+
+.challenge-callout {
+  background-color: #25241b;
+}
+
+.challenge-callout a {
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #201900;
+  --student-bg: var(--bg);
+  --student-bg-raised: #0a0d0b;
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #344139;
+  --student-border: var(--border);
+  --student-border-strong: var(--border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-warning: var(--accent);
+  --student-warning-bg: #25241b;
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: #2a1918;
+  --student-alarm-ink: var(--text);
+  --student-ok: var(--good);
+  --student-ok-bg: #16291c;
+  --student-ok-ink: var(--text);
+  --student-mono: 'Courier New', monospace;
+  --student-display: Georgia, 'Times New Roman', serif;
+  box-sizing: border-box;
+  width: min(71.5rem, 100% - 2.5rem);
+  margin: 1.5rem auto 0;
+  border: 1px solid var(--border);
+  padding: 1rem;
+  scroll-margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  #challenge { padding: 1.3rem; }
+}
+
+/* This page draws every code element as its own small block. The panel uses code inside sentences. */
+#challenge code { display: inline; font-size: inherit; }
+
+/* This page also spaces out plain terms and folded parts. The panel's own rules come first. */
+:where(#challenge) dt { margin-top: 0; }
+:where(#challenge) details { margin: 1rem 0; padding: 0 1rem; }
+:where(#challenge) details[open] { padding-bottom: 0.8rem; }
+
+/* The list of byte ranges and the explanation of the solution are written in lines and paragraphs. */
+#challenge :is(#student-code-help, #student-reference-explanation) { white-space: pre-line; }
+
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; line-height: inherit; }
+
+/* This lab's accessibility test asks axe to decide every contrast check. Axe cannot decide text on
+   a gradient, or text that is only a symbol. So the menu shows the browser's own arrow, and the two
+   result icons are hidden. The words next to each icon say the same. */
+#challenge select { appearance: auto; padding-right: .7rem; background-image: none; }
+#challenge .student-result-icon { display: none; }
+
+/* Some fonts draw "->" or "<=" as one sign, which a beginner cannot type. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+
+/* The footer follows the Challenge now. It keeps the width that it had inside the exhibits. */
+body > .scripture-footer {
+  width: min(71.5rem, 100% - 2.5rem);
+  margin-inline: auto;
+}

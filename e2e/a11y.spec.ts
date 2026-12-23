@@ -63,6 +63,23 @@ test('every reachable protocol state passes the complete gate', async ({ page })
   await scan(page, 'unpublished key abort')
 })
 
+test('the Challenge passes the complete gate after a finished run and after an error', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click()
+  await scan(page, 'Challenge opened')
+  await page.locator('#student-load-worked').click()
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 })
+  await expect(page.locator('#student-wins')).toHaveText('20')
+  await scan(page, 'Challenge result')
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    raise RuntimeError("stopped on purpose")\n')
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 })
+  await scan(page, 'Challenge error')
+})
+
 test('owned text and control-boundary colors meet arithmetic contrast thresholds', async () => {
   const textPairs = [
     ['#f5f2e9', '#111513'],

@@ -8,3 +8,4 @@ playwright-report/
 _MASTER-TEMPLATE.md
 CRYPTO-LAB-TEMPLATE.md
 template.md
+__pycache__/

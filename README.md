@@ -4,6 +4,8 @@
 
 An in-browser teaching demo of RFC 9578 token type `0x0001`: VOPRF(P-384, SHA-384). It performs real P-384 group arithmetic and RFC 9380 hash-to-curve through `@noble/curves`, while the blind, evaluation, DLEQ proof, finalization, token construction, and private redemption checks are visible in this repository. It is not production crypto: it has no HTTP transport, attester, rate-limit deployment model, key-consistency protocol, batching, or server-side protection.
 
+A Challenge at the end of the page lets you write your own Python program that reads the pooled ledgers of the issuer and the origin and says which client redeemed a token.
+
 ## Exhibits
 
 1. Issue a token to watch the client blind its token input, the issuer evaluate it, and the client reject or accept the DLEQ proof before finalizing.
@@ -11,6 +13,22 @@ An in-browser teaching demo of RFC 9578 token type `0x0001`: VOPRF(P-384, SHA-38
 3. Pool the issuer and origin ledgers. Under a shared issuer key, correct blinding prevents the direct token-input point comparison from linking issuance to redemption. This test excludes timing and network metadata; choosing `BROKEN: remove blinding` makes the matching input point visible and triggers an alarm.
 4. Choose `BROKEN: per-client published key` to publish a different issuer key to each client in the fixture, and size that fixture with the client-roster control — two, three, or four clients. Every DLEQ proof verifies and every token redeems, but a colluding issuer and origin can partition the redemptions by key id, and the link map draws one line per key bucket at whichever size is running.
 5. Choose `BROKEN: unpublished issuer key` to have the issuer answer under a key it never published. The DLEQ proof is valid under the issuer's own key and worthless against the published one, so the careful client aborts before finalizing, and the sub-panel shows the origin refusing the token a client that verified against the responding key would have kept.
+6. Challenge: write a Python program that links a redeemed token to one of two clients, and measure how often it is right.
+
+## Challenge: Link a Token to a Client
+
+The Challenge has two exercises. In every game, Alice and Bob each get one token, and a fair coin (the hidden bit) decides which of them redeems a token at the origin. The student writes `def adversary(oracle) -> int` and returns 0 for Alice or 1 for Bob. A game is won when the answer equals the hidden bit. Every game makes new issuer keys, new nonces and new tokens, and it uses the lab's own `Client`, `Issuer` and `Origin`.
+
+| Exercise | What the lab does | Predicted success |
+| --- | --- | --- |
+| Broken issuance | a fair coin picks one of two broken modes: the blind is always 1 (`unblinded`), or each client gets a different public key (`per-client-key`) | 100% for the worked solution, 75% for a program that attacks only one of the two modes, 50% for a guess |
+| Private issuance | every request has a new random blind, and both clients have the same public key | 50% for every program that uses only the two ledgers |
+
+`oracle.ledgers()` may be called once per game. It returns the mode, the issuer's two records (client name, public key and `TokenRequest`) and the redeemed token from the origin. `oracle.hash_to_group(token_input)` takes the first 98 bytes of a token and returns their input point: the point on P-384 before the client multiplies it by the blind. It is a public calculation without a secret, and it may be called 8 times per game. An exception, more calls than allowed, an answer other than 0 or 1, or a timeout is an error. It is never counted as a win or a loss.
+
+The 50% for private issuance is a statement about these two ledgers only. For every token and every request there is exactly one blind that connects them, and all blinds are equally likely. The time of a request, network addresses and other traces are not part of the game. The lab also does not show how clients can check that they all got the same public key.
+
+The student's Python runs in a separate frame inside the page. The file `privacy-pass-python-kit.zip` contains the same games for Python 3.10 or newer, without any other package: starters, worked solutions and `run_game.py`. Its curve arithmetic is a separate small Python version for this classroom game only. The page's game and the kit are both tested against the RFC 9578 vectors and against six games calculated with a third library, [CIRCL](https://github.com/cloudflare/circl). See [python/README.md](python/README.md).
 
 ## When to Use It
 
@@ -58,9 +76,12 @@ npm test
 npm run build
 npx playwright install chromium
 npm run test:a11y
+npm run test:challenge-mutations
 ```
 
-The unit suite has 16 tests. It iterates the vector corpus in `src/kat/`: 3 RFC 9497 Appendix A.4.2 P-384 VOPRF vectors and 5 RFC 9578 Appendix A.1 type-`0x0001` issuance vectors. `vite.config.ts` measures that corpus and defines the counts the page prints, and **the gate re-counts the same corpus from `e2e/claims.spec.ts` and compares each printed part to it** — the total and both halves. That second half is what the sentence here used to assume: until 2026-09-22 the oracle checked only that the total the page published equalled the two numbers the page itself printed, which is true of any pair of numbers it chooses to print, so a literal in `src/kat/` survived that check even when it was WRONG — a literal 4 rendered "9 vectors: 4 RFC 9497 … + 5 RFC 9578" over three RFC 9497 vectors with every test green. Any count that disagrees with the vectors on disk now fails (`M20`). The unit suite also covers strict request, response, and token parsing and serialization; the live Client, Issuer, and Origin exchange those byte encodings rather than sharing protocol objects. It also covers batch proofs, value-derived linkability, proof failures, and replay rejection. The Playwright gate runs 18 tests from 17 declarations — the overflow check runs at two viewports — covering WCAG 2.1 A/AA on every reachable protocol state, arithmetic palette contrast, responsive overflow, complete rendered wire lengths, all three broken modes, visual link counts at two fixture sizes, the fail-closed abort, replay, verdict retirement, `[hidden]` behavior, and verdict coverage. The implementation follows [RFC 9497](https://www.rfc-editor.org/rfc/rfc9497), [RFC 9578](https://www.rfc-editor.org/rfc/rfc9578), and [RFC 9380](https://www.rfc-editor.org/rfc/rfc9380).
+`npm test` first runs the 9 tests of the Python kit and then the unit suite. `npm run test:challenge-mutations` makes 45 deliberate mistakes in the Challenge's game, one at a time, and requires the named test to notice each one. It saves the result in `mutation-evidence-challenge.json`.
+
+The unit suite has 27 tests, and 11 of them cover the Challenge's game. It iterates the vector corpus in `src/kat/`: 3 RFC 9497 Appendix A.4.2 P-384 VOPRF vectors and 5 RFC 9578 Appendix A.1 type-`0x0001` issuance vectors. `vite.config.ts` measures that corpus and defines the counts the page prints, and **the gate re-counts the same corpus from `e2e/claims.spec.ts` and compares each printed part to it** — the total and both halves. That second half is what the sentence here used to assume: until 2026-09-22 the oracle checked only that the total the page published equalled the two numbers the page itself printed, which is true of any pair of numbers it chooses to print, so a literal in `src/kat/` survived that check even when it was WRONG — a literal 4 rendered "9 vectors: 4 RFC 9497 … + 5 RFC 9578" over three RFC 9497 vectors with every test green. Any count that disagrees with the vectors on disk now fails (`M20`). The unit suite also covers strict request, response, and token parsing and serialization; the live Client, Issuer, and Origin exchange those byte encodings rather than sharing protocol objects. It also covers batch proofs, value-derived linkability, proof failures, and replay rejection. The Playwright gate runs 34 tests from 31 declarations — the overflow check runs at two viewports, and the check of the finished Challenge at three — covering WCAG 2.1 A/AA on every reachable protocol state, arithmetic palette contrast, responsive overflow, complete rendered wire lengths, all three broken modes, visual link counts at two fixture sizes, the fail-closed abort, replay, verdict retirement, `[hidden]` behavior, verdict coverage, and the Challenge with real Python runs. The implementation follows [RFC 9497](https://www.rfc-editor.org/rfc/rfc9497), [RFC 9578](https://www.rfc-editor.org/rfc/rfc9578), and [RFC 9380](https://www.rfc-editor.org/rfc/rfc9380).
 
 ## Verdict Coverage
 
@@ -70,7 +91,10 @@ DOM rather than trusting a list. The walk is the denominator both coverage rules
 to, so it visits **every option of every control that changes what renders** — four modes, the
 three client-roster sizes inside the mode they parameterise, four command buttons, and the
 wire-values disclosure, whose contents do not render at all while it is closed. Per control, not
-the cross-product. Five checks run:
+the cross-product. The Challenge is a component that many labs share. Its own output names start with
+`student-`, and they show the result of a student's program, so the walk leaves out these names and
+`e2e/challenge.spec.ts` tests them. Any other marker in the Challenge still counts, and so do the
+rules for colours, words and numbers. Five checks run:
 
 - every marker the page renders, in either family, must appear in `e2e/verdict-mutations.json`
   with a mutation that forced it false, and every marker the manifest claims must actually
@@ -119,7 +143,7 @@ fixture could only ever run two clients, which is why the client-roster control 
 `e2e/claims.spec.ts` runs that fixture at two sizes. `M20` puts a wrong literal where the KAT
 count is measured; it survived while the oracle compared the page only to itself.
 
-The specs run as three Playwright projects, and `verdict-coverage` `dependencies:` on `claims`,
+The specs run as four Playwright projects, and `verdict-coverage` `dependencies:` on `claims`,
 because rules about what other tests executed have to run after them. A dependency project runs
 its whole file list even when the command line names one file, so the `verdict-coverage` CI job —
 `npx playwright test e2e/verdicts.spec.ts` — still runs `claims.spec.ts` first and still has a
