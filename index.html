@@ -26,16 +26,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Protocol and primitive specifications for the Privacy Pass issuance and redemption walkthrough.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Privacy Pass issuance.</strong> S. Celi, A. Davidson, S. Valdez, C. A. Wood. Privacy Pass Issuance Protocols. RFC 9578, 2024. <a href="https://doi.org/10.17487/RFC9578" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9578</a>. The defining specification for the lab’s privately verifiable token-issuance profile.</li>
-      <li role="listitem"><strong>VOPRF primitive.</strong> A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023. <a href="https://doi.org/10.17487/RFC9497" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9497</a>. The prime-order-group OPRF and proof specification used by the token profile.</li>
-      <li role="listitem"><strong>Hash-to-curve mapping.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9380" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9380</a>. The mapping specification used with the P-384 group implementation.</li>
-      <li role="listitem"><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-384, used by the P-384/SHA-384 VOPRF profile. RFC 9497 specifies how the digest is incorporated into the protocol; the digest standard alone is not a token-issuance protocol.</li>
+      <li><strong>Original Privacy Pass paper.</strong> A. Davidson, I. Goldberg, N. Sullivan, G. Tankersley, F. Valsorda. Privacy Pass: Bypassing Internet Challenges Anonymously. Proceedings on Privacy Enhancing Technologies 2018(3), pp. 164-180, 2018. <a href="https://doi.org/10.1515/popets-2018-0026" target="_blank" rel="noopener noreferrer">doi:10.1515/popets-2018-0026</a>. Introduces Privacy Pass: a one-round-trip protocol built on an oblivious pseudorandom function that gives a client anonymous tokens for each challenge it solves, which it later redeems instead of solving another CAPTCHA; the lab runs the IETF version of this issuance and redemption.</li>
+      <li><strong>Privacy Pass issuance.</strong> S. Celi, A. Davidson, S. Valdez, C. A. Wood. Privacy Pass Issuance Protocols. RFC 9578, 2024. <a href="https://doi.org/10.17487/RFC9578" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9578</a>. The defining specification for the lab’s privately verifiable token-issuance profile.</li>
+      <li><strong>VOPRF primitive.</strong> A. Davidson, A. Faz-Hernandez, N. Sullivan, C. A. Wood. Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups. RFC 9497, 2023. <a href="https://doi.org/10.17487/RFC9497" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9497</a>. The prime-order-group OPRF and proof specification used by the token profile.</li>
+      <li><strong>Security analysis of the standardized protocol.</strong> K. Hanff, A. Lehmann, C. Özbay. Security Analysis of Privately Verifiable Privacy Pass. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2922-2936, 2025. <a href="https://doi.org/10.1145/3719027.3765172" target="_blank" rel="noopener noreferrer">doi:10.1145/3719027.3765172</a>. Analyzes the IETF privately verifiable Privacy Pass, the token type this lab runs, and proves that its generic VOPRF construction meets its security and privacy goals over the whole life of a token, including the redemption phase that refuses a spent token, which the lab’s replay button exercises.</li>
+      <li><strong>Survey of oblivious pseudorandom functions.</strong> S. Casacuberta, J. Hesse, A. Lehmann. SoK: Oblivious Pseudorandom Functions. IEEE European Symposium on Security and Privacy (EuroS&amp;P), pp. 625-646, 2022. <a href="https://doi.org/10.1109/eurosp53844.2022.00045" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp53844.2022.00045</a>. Sorts OPRF constructions into four families by their underlying PRF, among them the hashed Diffie-Hellman family that RFC 9497 and this lab’s P-384 VOPRF belong to, and surveys how OPRFs are used to protect the privacy of internet users.</li>
+      <li><strong>Hash-to-curve mapping.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9380" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9380</a>. The mapping specification used with the P-384 group implementation.</li>
+      <li><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-384, used by the P-384/SHA-384 VOPRF profile. RFC 9497 specifies how the digest is incorporated into the protocol; the digest standard alone is not a token-issuance protocol.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-sign/">Blind Sign</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-opaque-gate/">OPAQUE Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">RSA Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-credential-veil/">Credential Veil</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-psi-gate/">PSI Gate</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 
     <script type="module" src="/src/main.ts"></script>
